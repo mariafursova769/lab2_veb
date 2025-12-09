@@ -1,0 +1,162 @@
+/* Загальні стилі */
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f7f7f7;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+    background: #333;
+    color: white;
+    padding: 20px 0;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+/* ---------------- MENU ---------------- */
+nav ul {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+    margin-top: 15px;
+}
+
+nav li {
+    display: inline-block;
+    margin: 0 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* ---------------- MAIN CONTENT ---------------- */
+main {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+h2 {
+    text-align: center;
+    font-size: 28px;
+    margin-top: 40px;
+}
+
+/* ---------------- PHOTO BLOCK ---------------- */
+.photo-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.photo-box {
+    flex: 1 1 calc(33% - 20px);
+    min-width: 250px;
+    text-align: center;
+}
+
+.photo-box img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.photo-box img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 12px #555;
+}
+
+.photo-caption {
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* ---------------- THREE PLAYS ---------------- */
+.three-plays {
+    position: relative;
+    height: 360px;
+}
+
+.play-img {
+    width: 180px;
+    border-radius: 10px;
+    position: absolute;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    cursor: pointer;
+}
+
+/* Позиції фото */
+.img1 { top: 0; left: 0; }
+.img2 { top: 40px; left: 40px; }
+.img3 { top: 80px; left: 80px; }
+
+/* Ефект наведення */
+.play-img:hover {
+    transform: scale(1.25);
+    z-index: 10;
+    box-shadow: 0 0 15px #333;
+}
+
+/* ---------------- TABLE ---------------- */
+.table-center {
+    width: 60%;
+    margin: 0 auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid #444;
+    text-align: center;
+}
+
+th {
+    background: #333;
+    color: white;
+}
+
+/* ---------------- LISTS ---------------- */
+ul {
+    font-size: 18px;
+    margin-left: 20px;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+    background: #333;
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+}
+
+footer p {
+    margin: 0;
+    text-align: center;
+}

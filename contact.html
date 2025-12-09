@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Контакти</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<header>
+    <h1 class="center">Контакти</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">На головну</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<!-- ВХІД -->
+<section class="form-block" id="loginBlock">
+    <h2 class="center">Вхід</h2>
+
+    <form id="loginForm">
+        <label>Email:</label>
+        <input type="email" id="loginEmail" required>
+
+        <label>Пароль:</label>
+        <input type="password" id="loginPass" required>
+
+        <button type="submit">Увійти</button>
+    </form>
+
+    <p class="center">
+        Немає акаунта?
+        <a href="#" id="openRegister">Зареєструватися</a>
+    </p>
+</section>
+
+
+<!-- РЕЄСТРАЦІЯ -->
+<section class="form-block" id="registerBlock" style="display:none;">
+    <h2 class="center">Реєстрація</h2>
+
+    <form id="registerForm">
+        <label>Ім’я:</label>
+        <input type="text" id="regName" required>
+
+        <label>Email:</label>
+        <input type="email" id="regEmail" required>
+
+        <label>Пароль:</label>
+        <input type="password" id="regPass" required>
+
+        <label>Вік:</label>
+        <input type="number" id="regAge" min="1" max="120" required>
+
+        <fieldset style="border:1px solid #aaa; padding:10px; border-radius:10px;">
+            <legend>Стать:</legend>
+
+            <input type="radio" name="gender" id="gM" value="Чоловіча" required>
+            <label for="gM">Чоловіча</label><br>
+
+            <input type="radio" name="gender" id="gF" value="Жіноча">
+            <label for="gF">Жіноча</label><br>
+
+            <input type="radio" name="gender" id="gO" value="Інше">
+            <label for="gO">Інше</label>
+        </fieldset>
+
+        <button type="submit">Зареєструватися</button>
+    </form>
+
+    <p class="center">
+        Вже маєте акаунт?
+        <a href="#" id="openLogin">Увійти</a>
+    </p>
+</section>
+
+
+<!-- ЗВОРОТНИЙ ЗВ’ЯЗОК -->
+<section class="form-block">
+    <h2 class="center">Зворотній зв’язок</h2>
+
+    <form id="feedbackForm">
+        <label>Ваше повідомлення:</label>
+        <textarea id="feedbackMsg" required></textarea>
+
+        <button type="submit" id="sendBtn" disabled>Надіслати</button>
+
+        <p id="needLogin" style="color:red; text-align:center;">
+            Для надсилання повідомлення потрібно увійти
+        </p>
+    </form>
+</section>
+
+</main>
+
+<footer>
+    <p class="center">© 2025. Контактна форма сайту про Шекспіра.</p>
+</footer>
+
+<script>
+// Перемикання блоків
+document.getElementById("openRegister").onclick = () => {
+    loginBlock.style.display = "none";
+    registerBlock.style.display = "block";
+};
+document.getElementById("openLogin").onclick = () => {
+    registerBlock.style.display = "none";
+    loginBlock.style.display = "block";
+};
+
+// Реєстрація
+registerForm.onsubmit = e => {
+    e.preventDefault();
+    localStorage.setItem("email", regEmail.value);
+    localStorage.setItem("pass", regPass.value);
+    localStorage.setItem("name", regName.value);
+    localStorage.setItem("age", regAge.value);
+    localStorage.setItem("gender", document.querySelector('input[name="gender"]:checked').value);
+    alert("Реєстрація успішна!");
+    openLogin.click();
+};
+
+// Вхід
+loginForm.onsubmit = e => {
+    e.preventDefault();
+    if (loginEmail.value === localStorage.getItem("email") &&
+        loginPass.value === localStorage.getItem("pass")) {
+        
+        alert("Вхід успішний!");
+        sendBtn.disabled = false;
+        needLogin.style.display = "none";
+        loginBlock.style.display = "none";
+    } else {
+        alert("Невірні дані!");
+    }
+};
+
+// Відправлення
+feedbackForm.onsubmit = e => {
+    e.preventDefault();
+    alert("Ваше повідомлення надіслано!");
+};
+</script>
+
+</body>
+</html>
